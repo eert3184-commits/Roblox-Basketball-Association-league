@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Roblox Basketball Association</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0b0b0b;
+  color: white;
+}
+
+header {
+  background: linear-gradient(90deg, #c1121f, #003566);
+  padding: 35px;
+  text-align: center;
+  font-size: 44px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 45px;
+  background-color: #111827;
+  padding: 22px;
+  font-size: 22px;
+}
+
+nav button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+nav button:hover {
+  text-decoration: underline;
+}
+
+.tab {
+  display: none;
+  padding: 50px;
+}
+
+.tab.active {
+  display: block;
+}
+
+h2 {
+  font-size: 36px;
+  border-bottom: 3px solid #c1121f;
+  padding-bottom: 10px;
+  margin-bottom: 30px;
+}
+
+h3 {
+  font-size: 28px;
+  margin-top: 35px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  font-size: 22px;
+  line-height: 1.9;
+}
+
+.rule {
+  margin-bottom: 35px;
+  font-size: 22px;
+  line-height: 1.8;
+}
+
+footer {
+  background-color: #111827;
+  text-align: center;
+  padding: 25px;
+  font-size: 18px;
+  color: #9ca3af;
+}
+
+a {
+  color: #60a5fa;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>ROBLOX BASKETBALL ASSOCIATION</header>
+
+<nav>
+  <button onclick="openTab('league')">League</button>
+  <button onclick="openTab('teams')">Teams & Schedule</button>
+  <button onclick="openTab('players')">Player Rankings</button>
+  <button onclick="openTab('rules')">Star Cap Rules</button>
+</nav>
+
+<!-- LEAGUE -->
+<div id="league" class="tab active">
+  <h2>League Hub</h2>
+  <p style="font-size:22px;line-height:1.8;">
+    Welcome to the official Roblox Basketball Association league site.
+    All rankings, schedules, and tier lists are updated throughout the season.
+  </p>
+
+  <h3>Official Discord</h3>
+  <a href="https://discord.gg/jTf9vnWe" target="_blank">
+    Join the Official RBA Discord Server
+  </a>
+</div>
+
+<!-- TEAMS -->
+<div id="teams" class="tab">
+  <h2>Team Rankings</h2>
+  <ul id="teamList"></ul>
+
+  <h3>Full League Schedule</h3>
+  <ul id="scheduleList"></ul>
+</div>
+
+<!-- PLAYERS -->
+<div id="players" class="tab">
+  <h2>Player Rankings</h2>
+  <div id="playerRanks"></div>
+</div>
+
+<!-- RULES -->
+<div id="rules" class="tab">
+  <h2>Star Cap & Tier Rules</h2>
+
+  <div class="rule">
+    <strong>Introduction</strong><br>
+    The RBA Tier List is a system implemented to balance teams as much as possible.
+    Players are ranked as S, A, B, or C Tier based on:
+    Influence, Impact, Skill, Overall Capabilities, Stats, Consistency, and Efficiency.
+    This system may change each season.
+  </div>
+
+  <div class="rule">
+    <strong>Progression Rule</strong><br>
+    If a player improves mid-season and becomes better, they may move up one tier.
+    This does not affect team cap space, as they are still counted as their former tier
+    depending on impact. Once they leave their team, progression no longer applies.
+    Late-joining players will be ranked normally.
+  </div>
+
+  <div class="rule">
+    <strong>No Loophole Rule</strong><br>
+    Teams cannot repeat the same players more than twice across seasons.
+    If a team had a core for two seasons, they cannot acquire that same core again.
+  </div>
+
+  <div class="rule">
+    <strong>Tier Explanations</strong>
+    <ul>
+      <li>S Tier – Superstar level, dominant on the court</li>
+      <li>A Tier – All-Star level, major impact</li>
+      <li>B Tier – Above average, strong roleplayer</li>
+      <li>C Tier – Decent roleplayer</li>
+    </ul>
+  </div>
+
+  <div class="rule">
+    <strong>Legal Lineups</strong>
+    <ul>
+      <li>S A A B B</li>
+      <li>S A B B B</li>
+      <li>A A A B B</li>
+      <li>S S B B B</li>
+      <li>S S A B C</li>
+      <li>B B B B B</li>
+    </ul>
+  </div>
+
+  <div class="rule">
+    <strong>Bench Rules (Future Sub System)</strong>
+    <ul>
+      <li>S A A B B – C tier and lower (2–3 bench)</li>
+      <li>S A B B B – B tier and lower (2–3 bench)</li>
+      <li>A A A B B – B tier and lower (1–2 bench)</li>
+      <li>S S B B C – B tier and lower (1–2 bench)</li>
+      <li>S S A B C – B tier and lower (1–2 bench)</li>
+      <li>B B B B B – A tier and lower (1–2 bench)</li>
+    </ul>
+    <p style="font-size:20px;">
+      If you create a different lineup, contact Dray in the RBA Discord to verify validity.
+    </p>
+  </div>
+</div>
+
+<footer>
+Roblox Basketball Association |
+<a href="https://discord.gg/jTf9vnWe" target="_blank">Official Discord</a>
+</footer>
+
+<script>
+/* ===== EDITABLE DATA ===== */
+
+const teams = [
+ {rank:1,name:"Michigan Wolverines",record:"0-0"},
+ {rank:2,name:"Auburn Tigers",record:"0-0"},
+ {rank:3,name:"BYU Cougars",record:"0-0"},
+ {rank:4,name:"Kansas Jayhawks",record:"0-0"},
+ {rank:5,name:"UConn Huskies",record:"0-0"},
+ {rank:6,name:"Duke Blue Devils",record:"0-0"},
+ {rank:7,name:"Vanderbilt Commodores",record:"0-0"},
+ {rank:8,name:"Arizona Wildcats",record:"0-0"},
+ {rank:9,name:"Ohio State Buckeyes",record:"0-0"},
+ {rank:10,name:"Florida Gators",record:"0-0"},
+ {rank:11,name:"UCLA Bruins",record:"0-0"},
+ {rank:12,name:"Baylor Bears",record:"0-0"},
+ {rank:13,name:"LSU Tigers",record:"0-0"},
+ {rank:14,name:"Alabama Crimson",record:"0-0"},
+ {rank:15,name:"North Carolina (UNC)",record:"0-0"},
+ {rank:16,name:"Syracuse Orange",record:"0-0"}
+];
+
+const schedule = [
+ "Week 1: Michigan vs Auburn",
+ "Week 1: BYU vs Kansas",
+ "Week 1: UConn vs Duke",
+ "Week 1: Vanderbilt vs Arizona",
+ "Week 1: Ohio State vs Florida",
+ "Week 1: UCLA vs Baylor",
+ "Week 1: LSU vs Alabama",
+ "Week 1: North Carolina vs Syracuse"
+];
+
+const players = {
+ "S Tier": [
+ "Desmond","Ploo","Pk","Laser","Vecolt","Info","Dray","Chyna",
+ "Fxdemade","Luna","Icaro","Laredon","Healvc","Alex","Wisn","Zeek"
+ ],
+ "A Tier": [
+ "Leo","Noah","DannyGreen","Fish","Quad","Perim","Hopborder",
+ "Unsouled","Ofear","Yandel","Indig","Nokra","Wokbacc","Melio",
+ "GkingSussy","Sam","Foolio","Suki","Red","Jaxx","Vorleans",
+ "Danifox","Ert","Cart"
+ ],
+ "B Tier": [
+ "Karti","DennisRodman","Omega","Snowfall","Jeremiah","Grant",
+ "Bobbybuildermans","Thermometer","Kuroko","Henry","Goldking",
+ "Stretch","Krusty","Carter","Dondic","Gracey","ZZRC1","Eve",
+ "Fart","Kencro","5x","Diag","Matt","Unrio","Spamgod","123sloth","Toji"
+ ]
+};
+
+/* ===== RENDER ===== */
+
+teams.forEach(t =>
+ document.getElementById("teamList").innerHTML +=
+ `<li>#${t.rank} ${t.name} (${t.record})</li>`
+);
+
+schedule.forEach(s =>
+ document.getElementById("scheduleList").innerHTML += `<li>${s}</li>`
+);
+
+for (const tier in players) {
+ document.getElementById("playerRanks").innerHTML +=
+ `<h3>${tier}</h3><ul>${players[tier].map(p=>`<li>${p}</li>`).join("")}</ul>`;
+}
+
+function openTab(id){
+ document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+</script>
+
+</body>
+</html>
